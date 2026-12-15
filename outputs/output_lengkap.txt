@@ -1,0 +1,284 @@
+OUTPUT LENGKAP NOTEBOOK
+File   : Klasifikasi_Niat_Pembelian_NaiveBayes.ipynb
+Run    : 2026-12-13 23:14:28
+==============================================================================
+
+### CELL 02 (execution_count 2)
+------------------------------------------------------------------------------
+Dataset ditemukan : online_shoppers_intention.csv
+Ukuran file       : 1.02 MB
+
+### CELL 03 (execution_count 3)
+------------------------------------------------------------------------------
+Bentuk data: (12330, 18)
+
+   Administrative  Administrative_Duration  Informational  \
+0               0                      0.0              0   
+1               0                      0.0              0   
+2               0                      0.0              0   
+3               0                      0.0              0   
+4               0                      0.0              0   
+
+   Informational_Duration  ProductRelated  ProductRelated_Duration  \
+0                     0.0               1                 0.000000   
+1                     0.0               2                64.000000   
+2                     0.0               1                 0.000000   
+3                     0.0               2                 2.666667   
+4                     0.0              10               627.500000   
+
+   BounceRates  ExitRates  PageValues  SpecialDay Month  OperatingSystems  \
+0         0.20       0.20         0.0         0.0   Feb                 1   
+1         0.00       0.10         0.0         0.0   Feb                 2   
+2         0.20       0.20         0.0         0.0   Feb                 4   
+3         0.05       0.14         0.0         0.0   Feb                 3   
+4         0.02       0.05         0.0         0.0   Feb                 3   
+
+   Browser  Region  TrafficType        VisitorType  Weekend  Revenue  
+0        1       1            1  Returning_Visitor    False    False  
+1        2       1            2  Returning_Visitor    False    False  
+2        1       9            3  Returning_Visitor    False    False  
+3        2       2            4  Returning_Visitor    False    False  
+4        3       1            4  Returning_Visitor     True    False
+
+### CELL 04 (execution_count 4)
+------------------------------------------------------------------------------
+Baris : 12330
+Kolom : 18
+Duplikat: 125
+Missing value: 0
+
+Revenue
+False    10422
+True      1908
+Name: count, dtype: int64
+
+Revenue
+False    84.53
+True     15.47
+Name: proportion, dtype: float64
+
+<Figure size 500x400 with 1 Axes>
+<Figure size 600x400 with 1 Axes>
+<Figure size 800x600 with 2 Axes>
+Korelasi BounceRates-ExitRates: 0.913
+
+<Figure size 800x500 with 1 Axes>
+
+### CELL 05 (execution_count 5)
+------------------------------------------------------------------------------
+Baris awal           : 12330
+Duplikat dihapus     : 125
+Baris setelah bersih : 12205
+Latih: (9764, 17) | Uji: (2441, 17)
+Proporsi pembeli - latih: 0.1563 | uji: 0.1565
+
+### CELL 06 (execution_count 6)
+------------------------------------------------------------------------------
+Model siap: ['Naive Bayes (GaussianNB)', 'Naive Bayes (CategoricalNB)', 'Logistic Regression', 'Decision Tree']
+
+### CELL 07 (execution_count 7)
+------------------------------------------------------------------------------
+Naive Bayes (GaussianNB)     selesai dalam 0.07 detik
+
+Naive Bayes (CategoricalNB)  selesai dalam 0.07 detik
+
+Logistic Regression          selesai dalam 0.24 detik
+Decision Tree                selesai dalam 0.17 detik
+
+### CELL 08 (execution_count 8)
+------------------------------------------------------------------------------
+Naive Bayes (GaussianNB)      = 0.2969 ± 0.0059
+
+Naive Bayes (CategoricalNB)   = 0.5748 ± 0.0179
+
+Logistic Regression           = 0.4956 ± 0.0282
+
+Decision Tree                 = 0.5655 ± 0.0291
+
+### CELL 09 (execution_count 9)
+------------------------------------------------------------------------------
+Accuracy  Precision (beli)  Recall (beli)  \
+Model                                                                    
+Naive Bayes (GaussianNB)       0.2773            0.1756         0.9791   
+Naive Bayes (CategoricalNB)    0.8460            0.5060         0.6675   
+Logistic Regression            0.8869            0.7524         0.4136   
+Decision Tree                  0.8566            0.5392         0.5759   
+
+                             F1 (beli)  ROC-AUC            CV F1  \
+Model                                                              
+Naive Bayes (GaussianNB)        0.2978   0.7502  0.2969 ± 0.0059   
+Naive Bayes (CategoricalNB)     0.5756   0.8684  0.5748 ± 0.0179   
+Logistic Regression             0.5338   0.8996  0.4956 ± 0.0282   
+Decision Tree                   0.5570   0.7423  0.5655 ± 0.0291   
+
+                             Waktu latih (s)  
+Model                                         
+Naive Bayes (GaussianNB)              0.0697  
+Naive Bayes (CategoricalNB)           0.0659  
+Logistic Regression                   0.2384  
+Decision Tree                         0.1716
+
+### CELL 10 (execution_count 10)
+------------------------------------------------------------------------------
+=================================================================
+Naive Bayes (GaussianNB)
+=================================================================
+               precision    recall  f1-score   support
+
+Tidak Membeli     0.9743    0.1472    0.2557      2059
+      Membeli     0.1756    0.9791    0.2978       382
+
+     accuracy                         0.2773      2441
+    macro avg     0.5749    0.5631    0.2767      2441
+ weighted avg     0.8493    0.2773    0.2623      2441
+
+=================================================================
+Naive Bayes (CategoricalNB)
+=================================================================
+               precision    recall  f1-score   support
+
+Tidak Membeli     0.9344    0.8791    0.9059      2059
+      Membeli     0.5060    0.6675    0.5756       382
+
+     accuracy                         0.8460      2441
+    macro avg     0.7202    0.7733    0.7408      2441
+ weighted avg     0.8674    0.8460    0.8542      2441
+
+=================================================================
+Logistic Regression
+=================================================================
+               precision    recall  f1-score   support
+
+Tidak Membeli     0.8996    0.9747    0.9357      2059
+      Membeli     0.7524    0.4136    0.5338       382
+
+     accuracy                         0.8869      2441
+    macro avg     0.8260    0.6942    0.7347      2441
+ weighted avg     0.8766    0.8869    0.8728      2441
+
+=================================================================
+Decision Tree
+=================================================================
+               precision    recall  f1-score   support
+
+Tidak Membeli     0.9203    0.9087    0.9145      2059
+      Membeli     0.5392    0.5759    0.5570       382
+
+     accuracy                         0.8566      2441
+    macro avg     0.7298    0.7423    0.7357      2441
+ weighted avg     0.8607    0.8566    0.8585      2441
+
+### CELL 11 (execution_count 11)
+------------------------------------------------------------------------------
+<Figure size 2000x450 with 4 Axes>
+<Figure size 650x500 with 1 Axes>
+
+### CELL 12 (execution_count 12)
+------------------------------------------------------------------------------
+<Figure size 700x500 with 1 Axes>
+
+### CELL 13 (execution_count 13)
+------------------------------------------------------------------------------
+Sebelum (default)  Sesudah (balanced)
+Precision (beli)             0.1756              0.1745
+Recall (beli)                0.9791              0.9791
+F1 (beli)                    0.2978              0.2962
+
+### CELL 15 (execution_count 14)
+------------------------------------------------------------------------------
+Parameter terbaik : {'model__var_smoothing': 0.1}
+CV F1 terbaik     : 0.5165
+
+### CELL 16 (execution_count 15)
+------------------------------------------------------------------------------
+var_smoothing  CV F1 (rata-rata)  CV F1 (std)  CV F1 latih
+8         0.1000             0.5165       0.0187       0.5181
+7         0.0100             0.4512       0.0145       0.4568
+6         0.0010             0.4118       0.0125       0.4229
+5         0.0001             0.3609       0.0175       0.3650
+4         0.0000             0.3257       0.0095       0.3312
+3         0.0000             0.3152       0.0099       0.3166
+2         0.0000             0.3056       0.0083       0.3080
+1         0.0000             0.2992       0.0059       0.3019
+0         0.0000             0.2969       0.0059       0.2985
+
+### CELL 17 (execution_count 16)
+------------------------------------------------------------------------------
+Parameter terbaik : {'model__alpha': 2.0, 'prep__num__bin__n_bins': 5}
+CV F1 terbaik     : 0.5753
+
+### CELL 18 (execution_count 17)
+------------------------------------------------------------------------------
+n_bins  alpha  CV F1 (rata-rata)  CV F1 (std)  CV F1 latih
+10       5    2.0             0.5753       0.0188       0.5789
+7        5    1.0             0.5748       0.0179       0.5775
+4        5    0.5             0.5731       0.0180       0.5774
+1        5    0.1             0.5729       0.0188       0.5769
+11      10    2.0             0.5611       0.0168       0.5670
+8       10    1.0             0.5607       0.0161       0.5668
+5       10    0.5             0.5602       0.0155       0.5665
+2       10    0.1             0.5585       0.0161       0.5669
+0        3    0.1             0.3677       0.0265       0.3744
+6        3    1.0             0.3675       0.0247       0.3731
+3        3    0.5             0.3661       0.0253       0.3736
+9        3    2.0             0.3632       0.0252       0.3722
+
+### CELL 19 (execution_count 18)
+------------------------------------------------------------------------------
+precision    recall  f1-score   support
+
+Tidak Membeli     0.9319    0.8436    0.8855      2059
+      Membeli     0.4419    0.6675    0.5318       382
+
+     accuracy                         0.8161      2441
+    macro avg     0.6869    0.7556    0.7087      2441
+ weighted avg     0.8552    0.8161    0.8302      2441
+
+ROC-AUC tuned: 0.8418
+
+### CELL 20 (execution_count 19)
+------------------------------------------------------------------------------
+precision    recall  f1-score   support
+
+Tidak Membeli     0.9346    0.8815    0.9073      2059
+      Membeli     0.5110    0.6675    0.5789       382
+
+     accuracy                         0.8480      2441
+    macro avg     0.7228    0.7745    0.7431      2441
+ weighted avg     0.8683    0.8480    0.8559      2441
+
+ROC-AUC tuned: 0.8685
+
+### CELL 21 (execution_count 20)
+------------------------------------------------------------------------------
+Accuracy  Precision (beli)  Recall (beli)  \
+Model                                                                    
+Naive Bayes (GaussianNB)       0.2773            0.1756         0.9791   
+Naive Bayes (CategoricalNB)    0.8460            0.5060         0.6675   
+Logistic Regression            0.8869            0.7524         0.4136   
+Decision Tree                  0.8566            0.5392         0.5759   
+GaussianNB (tuned)             0.8161            0.4419         0.6675   
+CategoricalNB (tuned)          0.8480            0.5110         0.6675   
+
+                             F1 (beli)  ROC-AUC            CV F1  \
+Model                                                              
+Naive Bayes (GaussianNB)        0.2978   0.7502  0.2969 ± 0.0059   
+Naive Bayes (CategoricalNB)     0.5756   0.8684  0.5748 ± 0.0179   
+Logistic Regression             0.5338   0.8996  0.4956 ± 0.0282   
+Decision Tree                   0.5570   0.7423  0.5655 ± 0.0291   
+GaussianNB (tuned)              0.5318   0.8418  0.5165 ± 0.0187   
+CategoricalNB (tuned)           0.5789   0.8685  0.5753 ± 0.0188   
+
+                             Waktu latih (s)  
+Model                                         
+Naive Bayes (GaussianNB)              0.0697  
+Naive Bayes (CategoricalNB)           0.0659  
+Logistic Regression                   0.2384  
+Decision Tree                         0.1716  
+GaussianNB (tuned)                    0.1088  
+CategoricalNB (tuned)                 0.1426
+
+### CELL 22 (execution_count 21)
+------------------------------------------------------------------------------
+<Figure size 1500x400 with 3 Axes>
+<Figure size 650x500 with 1 Axes>
