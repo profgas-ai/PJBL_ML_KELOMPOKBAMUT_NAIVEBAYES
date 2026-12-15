@@ -1,14 +1,8 @@
-# PjBL Machine Learning - Kelas C, Kelompok 4 (Naive Bayes)
-# Diuji pada Python 3.14.10 (Windows 11)
-# Pasang dengan: pip install -r requirements.txt
-
-numpy==2.5.5
-pandas==3.1.1
-scikit-learn==1.9.1
-matplotlib==3.11.2
-seaborn==0.13.2
-scipy==1.18.1
-joblib==1.6.0
-ipykernel==7.4.0
-notebook>=7.0
-streamlit==1.40.2
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scipy>=1.11.0
+joblib>=1.3.0
+streamlit>=1.28.0
